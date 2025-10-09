@@ -1,6 +1,18 @@
 # Stage 1: Build tectonic from source
 FROM rust:1.82 as builder
 
+# Install system dependencies required for Tectonic
+RUN apt-get update && apt-get install -y \
+    libfontconfig1-dev \
+    libgraphite2-dev \
+    libharfbuzz-dev \
+    libicu-dev \
+    libssl-dev \
+    zlib1g-dev \
+    pkg-config \
+    cmake \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install tectonic
 RUN cargo install tectonic --locked
 
