@@ -1,8 +1,8 @@
 # Stage 1: Build tectonic from source
-FROM rust:1.70 as builder
+FROM rust:1.82 as builder
 
 # Install tectonic
-RUN cargo install tectonic
+RUN cargo install tectonic --locked
 
 # Stage 2: Runtime image
 FROM debian:bullseye-slim
