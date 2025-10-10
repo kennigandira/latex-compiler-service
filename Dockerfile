@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Install tectonic
-RUN cargo install tectonic --locked
+RUN cargo install tectonic
 
 # Stage 2: Runtime image
 FROM debian:bullseye-slim
