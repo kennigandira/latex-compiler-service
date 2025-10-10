@@ -3,6 +3,7 @@ FROM rust:1.82 as builder
 
 # Install system dependencies required for Tectonic
 RUN apt-get update && apt-get install -y \
+    build-essential \
     libfontconfig1-dev \
     libgraphite2-dev \
     libharfbuzz-dev \
